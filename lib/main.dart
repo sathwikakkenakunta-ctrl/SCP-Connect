@@ -17,9 +17,8 @@ Future<void> main() async {
   await dotenv.load(fileName: '.env');
 
   await Supabase.initialize(
-    url: 'https://hodttxfvnokwjpilgatu.supabase.co',
-    anonKey:
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhvZHR0eGZ2bm9rd2pwaWxnYXR1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNTQ3NjcsImV4cCI6MjA5MzYzMDc2N30.dalg0NskfrRKJMvYSsTLeyZRrbPqBYSVG_lMChaPybk',
+    url: dotenv.env['SUPABASE_URL'] ?? '',
+    anonKey: dotenv.env['SUPABASE_ANON_KEY'] ?? '',
   );
 
   runApp(const SmartERPApp());
