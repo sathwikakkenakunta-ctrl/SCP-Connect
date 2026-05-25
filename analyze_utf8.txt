@@ -1,0 +1,70 @@
+﻿Analyzing smart_erp_superapp...                                 
+
+  error - The method '_AttendanceErrorState' isn't defined for the type '_AttendancePortalScreenState' - lib\features\dashboard\screens\attendance_portal_screen.dart:460:37 - undefined_method
+  error - The method '_LoadingSkeleton' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:728:17 - undefined_method
+  error - Classes can't be declared inside other classes - lib\features\dashboard\screens\attendance_portal_screen.dart:738:1 - class_in_class
+  error - Expected a class member - lib\features\dashboard\screens\attendance_portal_screen.dart:738:24 - expected_class_member
+   info - Missing type annotation - lib\features\dashboard\screens\attendance_portal_screen.dart:738:32 - strict_top_level_inference
+   info - The variable name 'StatelessWidget' isn't a lowerCamelCase identifier - lib\features\dashboard\screens\attendance_portal_screen.dart:738:32 - non_constant_identifier_names
+  error - Methods must have an explicit list of parameters - lib\features\dashboard\screens\attendance_portal_screen.dart:738:32 - missing_method_parameters
+  error - The name '_LoadingSkeleton' isn't a class - lib\features\dashboard\screens\attendance_portal_screen.dart:741:9 - creation_with_non_type
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:741:27 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:741:36 - expected_token
+warning - The declaration 'build' isn't referenced - lib\features\dashboard\screens\attendance_portal_screen.dart:744:10 - unused_element
+  error - The final variable 'shimmer' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:746:18 - read_potentially_unassigned_final
+  error - The final variable 'shimmer' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:751:11 - read_potentially_unassigned_final
+  error - The method '_SkeletonBar' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:756:13 - undefined_method
+  error - The method '_SkeletonBar' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:758:13 - undefined_method
+  error - The method '_SkeletonBar' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:763:26 - undefined_method
+  error - The method '_SkeletonBar' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:767:26 - undefined_method
+  error - The method '_SkeletonBar' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:772:13 - undefined_method
+  error - Classes can't be declared inside other classes - lib\features\dashboard\screens\attendance_portal_screen.dart:780:1 - class_in_class
+  error - Expected a class member - lib\features\dashboard\screens\attendance_portal_screen.dart:780:20 - expected_class_member
+   info - Missing type annotation - lib\features\dashboard\screens\attendance_portal_screen.dart:780:28 - strict_top_level_inference
+   info - The variable name 'StatelessWidget' isn't a lowerCamelCase identifier - lib\features\dashboard\screens\attendance_portal_screen.dart:780:28 - non_constant_identifier_names
+  error - Methods must have an explicit list of parameters - lib\features\dashboard\screens\attendance_portal_screen.dart:780:28 - missing_method_parameters
+  error - The name 'StatelessWidget' is already defined - lib\features\dashboard\screens\attendance_portal_screen.dart:780:28 - duplicate_definition
+  error - The name '_SkeletonBar' isn't a class - lib\features\dashboard\screens\attendance_portal_screen.dart:784:9 - creation_with_non_type
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:784:23 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:784:32 - expected_token
+  error - The getter 'widthFactor' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:784:37 - undefined_getter
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:784:50 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:784:59 - expected_token
+  error - The getter 'alignment' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:784:64 - undefined_getter
+warning - The declaration 'build' isn't referenced - lib\features\dashboard\screens\attendance_portal_screen.dart:787:10 - unused_element
+  error - The final variable 'widthFactor' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:789:20 - read_potentially_unassigned_final
+  error - The final variable 'alignment' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:799:16 - read_potentially_unassigned_final
+  error - The final variable 'alignment' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:800:16 - read_potentially_unassigned_final
+  error - The final variable 'alignment' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:801:16 - read_potentially_unassigned_final
+  error - Classes can't be declared inside other classes - lib\features\dashboard\screens\attendance_portal_screen.dart:810:1 - class_in_class
+  error - Expected a class member - lib\features\dashboard\screens\attendance_portal_screen.dart:810:29 - expected_class_member
+   info - Missing type annotation - lib\features\dashboard\screens\attendance_portal_screen.dart:810:37 - strict_top_level_inference
+   info - The variable name 'StatelessWidget' isn't a lowerCamelCase identifier - lib\features\dashboard\screens\attendance_portal_screen.dart:810:37 - non_constant_identifier_names
+  error - Methods must have an explicit list of parameters - lib\features\dashboard\screens\attendance_portal_screen.dart:810:37 - missing_method_parameters
+  error - The name 'StatelessWidget' is already defined - lib\features\dashboard\screens\attendance_portal_screen.dart:810:37 - duplicate_definition
+  error - The name '_AttendanceErrorState' isn't a class - lib\features\dashboard\screens\attendance_portal_screen.dart:815:9 - creation_with_non_type
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:817:5 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:817:14 - expected_token
+  error - The getter 'message' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:817:19 - undefined_getter
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:818:5 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:818:14 - expected_token
+  error - The getter 'onRetry' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:818:19 - undefined_getter
+   info - 'required' is deprecated and shouldn't be used. In Dart 2.12 and later, use the built-in `required` keyword to mark a named parameter as required - lib\features\dashboard\screens\attendance_portal_screen.dart:819:5 - deprecated_member_use
+  error - Expected to find ',' - lib\features\dashboard\screens\attendance_portal_screen.dart:819:14 - expected_token
+  error - The getter 'onOpenExternal' isn't defined for the type '_GlassLoadingOverlay' - lib\features\dashboard\screens\attendance_portal_screen.dart:819:19 - undefined_getter
+warning - The declaration 'build' isn't referenced - lib\features\dashboard\screens\attendance_portal_screen.dart:823:10 - unused_element
+  error - The final variable 'message' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:860:15 - read_potentially_unassigned_final
+  error - The final variable 'message' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:862:21 - read_potentially_unassigned_final
+  error - The final variable 'onRetry' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:876:32 - read_potentially_unassigned_final
+  error - The final variable 'onOpenExternal' can't be read because it's potentially unassigned at this point - lib\features\dashboard\screens\attendance_portal_screen.dart:892:32 - read_potentially_unassigned_final
+  error - Expected to find '}' - lib\features\dashboard\screens\attendance_portal_screen.dart:913:1 - expected_token
+   info - Use the null-aware operator '?.' rather than an explicit 'null' comparison - lib\features\dashboard\screens\pdf_viewer_screen.dart:292:26 - prefer_null_aware_operators
+   info - 'background' is deprecated and shouldn't be used. Use surface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\features\settings\screens\feedback_screen.dart:134:42 - deprecated_member_use
+   info - 'onBackground' is deprecated and shouldn't be used. Use onSurface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\features\settings\screens\feedback_screen.dart:139:44 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\settings\screens\feedback_screen.dart:162:47 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\settings\screens\feedback_screen.dart:241:68 - deprecated_member_use
+   info - 'onBackground' is deprecated and shouldn't be used. Use onSurface instead. This feature was deprecated after v3.18.0-0.1.pre - lib\features\settings\screens\feedback_screen.dart:281:54 - deprecated_member_use
+   info - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss - lib\features\settings\screens\feedback_screen.dart:281:67 - deprecated_member_use
+   info - 'activeColor' is deprecated and shouldn't be used. Use activeThumbColor or activeTrackColor instead. This feature was deprecated after v3.31.0-2.0.pre - lib\features\timetable\screens\timetable_screen.dart:898:17 - deprecated_member_use
+
+66 issues found. (ran in 8.1s)
