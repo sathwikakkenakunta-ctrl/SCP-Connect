@@ -1,5 +1,7 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/services/pin_parser_service.dart';
+
 class AuthService {
   final SupabaseClient _supabase = Supabase.instance.client;
 
@@ -154,7 +156,9 @@ class AuthService {
     });
   }
 
-  // Update student PIN in public.profiles table
+  // Update student PIN in public.profiles table.
+  // When the PIN matches the student format, branch and academic year are
+  // automatically derived and persisted alongside the PIN.
   Future<void> updateStudentPin({required String studentPin}) async {
     try {
       final user = Supabase.instance.client.auth.currentUser;
@@ -171,48 +175,44 @@ class AuthService {
         throw Exception('PIN must be between 4 and 20 characters');
       }
 
-      // Check if profile exists
+      // Build the update payload – always includes the PIN.
+      final updates = <String, dynamic>{'pin': pin};
+
+      // Auto-detect branch & academic year from the PIN when the user is a
+      // student and the PIN matches the expected format.
       final existingProfile = await Supabase.instance.client
           .from('profiles')
           .select()
           .eq('id', user.id)
           .maybeSingle();
 
-      // Create profile if it doesn't exist
+      final role = existingProfile?['role']?.toString() ?? 'student';
+
+      if (role == 'student') {
+        final resolved = PinParserService.resolve(pin);
+        if (resolved != null) {
+          updates['branch'] = resolved.branch;
+          updates['year'] = resolved.year;
+        }
+      }
+
       if (existingProfile == null) {
-        print(
-          '⚠️ updateStudentPin: Profile not found, creating profile for user: ${user.id}',
-        );
         await Supabase.instance.client.from('profiles').insert({
           'id': user.id,
           'email': user.email ?? '',
           'name': '',
-          'pin': pin,
           'role': 'student',
-          'branch': '',
+          ...updates,
         });
       } else {
-        // Update existing profile
         await Supabase.instance.client
             .from('profiles')
-            .update({'pin': pin})
+            .update(updates)
             .eq('id', user.id);
       }
-
-      // Immediately fetch updated row again
-      final refreshed = await Supabase.instance.client
-          .from('profiles')
-          .select()
-          .eq('id', user.id)
-          .maybeSingle();
-
-      print('✅ updateStudentPin: PIN updated successfully');
-      print('🔍 updateStudentPin: Refreshed row: ${refreshed.toString()}');
     } on PostgrestException catch (error) {
-      print('❌ updateStudentPin: PostgrestException - ${error.message}');
       throw Exception('Failed to update PIN: ${error.message}');
     } catch (error) {
-      print('❌ updateStudentPin: General error - ${error.toString()}');
       throw Exception('Failed to update PIN: ${error.toString()}');
     }
   }
