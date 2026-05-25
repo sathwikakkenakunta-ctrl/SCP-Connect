@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../core/services/pin_parser_service.dart';
 import '../auth/services/auth_service.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -23,6 +24,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
   String? _nameError;
   String? _nameSuccess;
   Map<String, dynamic>? _profileData;
+
+  bool get _isStudent {
+    final role = _profileData?['role']?.toString().toLowerCase();
+    return role == null || role.isEmpty || role == 'student';
+  }
 
   @override
   void initState() {
@@ -91,9 +97,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
     try {
       await _authService.updateStudentPin(studentPin: pin);
 
+      final resolved = PinParserService.resolve(pin);
+      final successMsg = resolved != null
+          ? 'PIN saved! Branch: ${resolved.branch}, Year: ${resolved.year}'
+          : 'PIN updated successfully!';
+
       setState(() {
         _isEditingPin = false;
-        _pinSuccess = 'PIN updated successfully!';
+        _pinSuccess = successMsg;
       });
 
       await _loadProfile();
@@ -264,26 +275,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ),
             ),
             const SizedBox(height: 18),
-            _PinEditTile(
-              icon: Icons.badge_outlined,
-              label: "Student PIN",
-              value: _pinController.text.isEmpty
-                  ? 'Not Set'
-                  : _pinController.text,
-              isEditing: _isEditingPin,
-              controller: _pinController,
-              isSaving: _isSavingPin,
-              error: _pinError,
-              success: _pinSuccess,
-              onEdit: () {
-                setState(() {
-                  _isEditingPin = true;
-                  _pinError = null;
-                });
-              },
-              onSave: _savePin,
-              onCancel: _cancelEdit,
-            ),
+            // PIN section – only visible for students
+            if (_isStudent) ...[
+              _PinEditTile(
+                icon: Icons.badge_outlined,
+                label: "Student PIN",
+                value: _pinController.text.isEmpty
+                    ? 'Not Set'
+                    : _pinController.text,
+                isEditing: _isEditingPin,
+                controller: _pinController,
+                isSaving: _isSavingPin,
+                error: _pinError,
+                success: _pinSuccess,
+                onEdit: () {
+                  setState(() {
+                    _isEditingPin = true;
+                    _pinError = null;
+                  });
+                },
+                onSave: _savePin,
+                onCancel: _cancelEdit,
+              ),
+              _AcademicInfoSection(profileData: _profileData),
+            ],
             _NameEditTile(
               icon: Icons.person_outline,
               label: "Name",
@@ -308,6 +323,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
               icon: Icons.email_outlined,
               label: "Email",
               value: currentUser?.email ?? 'No Email',
+            ),
+            _ProfileInfoTile(
+              icon: Icons.work_outline,
+              label: "Role",
+              value: (_profileData?['role']?.toString() ?? 'student')
+                  .toUpperCase(),
             ),
           ],
         ),
@@ -879,6 +900,110 @@ class _ProfileInfoTile extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _AcademicInfoSection extends StatelessWidget {
+  final Map<String, dynamic>? profileData;
+
+  const _AcademicInfoSection({required this.profileData});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    final pin = profileData?['pin']?.toString() ?? '';
+    final branch = profileData?['branch']?.toString() ?? '';
+    final year = profileData?['year']?.toString() ?? '';
+
+    final hasParsedData = PinParserService.isStudentPin(pin) &&
+        branch.isNotEmpty &&
+        year.isNotEmpty;
+
+    if (!hasParsedData) return const SizedBox.shrink();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: theme.colorScheme.primary.withValues(alpha: 0.15),
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.primary,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(
+                  Icons.school_outlined,
+                  color: theme.colorScheme.onPrimary,
+                  size: 23,
+                ),
+              ),
+              const SizedBox(width: 14),
+              Text(
+                'Academic Info',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          _AcademicRow(label: 'Branch', value: branch),
+          const SizedBox(height: 10),
+          _AcademicRow(label: 'Year', value: _yearLabel(year)),
+        ],
+      ),
+    );
+  }
+
+  String _yearLabel(String year) {
+    final n = int.tryParse(year);
+    if (n == null) return year;
+    const suffixes = {1: 'st', 2: 'nd', 3: 'rd'};
+    final suffix = suffixes[n] ?? 'th';
+    return '$n$suffix Year';
+  }
+}
+
+class _AcademicRow extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _AcademicRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    return Row(
+      children: [
+        Text(
+          '$label: ',
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        Text(
+          value,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ],
     );
   }
 }
